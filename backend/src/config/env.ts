@@ -13,9 +13,33 @@ if (CORS_ALLOWED_ORIGINS.length === 0) {
   throw new Error("❌ Missing CORS_ALLOWED_ORIGINS in environment variables");
 }
 
-const JWT_SECRET_KEY = process.env.JWT_SECRET_KEY;
-if (!JWT_SECRET_KEY) {
-  throw new Error("❌ Missing JWT_SECRET_KEY in environment variables");
+const JWT_ACCESS_SECRET = process.env.JWT_ACCESS_SECRET;
+if (!JWT_ACCESS_SECRET) {
+  throw new Error("❌ Missing JWT_ACCESS_SECRET in environment variables");
 }
 
-export { MONGO_URI, PORT, CORS_ALLOWED_ORIGINS, JWT_SECRET_KEY };
+const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;
+if (!JWT_REFRESH_SECRET) {
+  throw new Error("❌ Missing JWT_REFRESH_SECRET in environment variables");
+}
+
+// Agentic workflow configuration
+const STUB_MODE =
+  process.env.STUB_MODE === "true" || !process.env.OPENAI_API_KEY;
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+const AUTO_CLOSE_ENABLED = process.env.AUTO_CLOSE_ENABLED === "true";
+const CONFIDENCE_THRESHOLD = parseFloat(
+  process.env.CONFIDENCE_THRESHOLD || "0.78"
+);
+
+export {
+  MONGO_URI,
+  PORT,
+  CORS_ALLOWED_ORIGINS,
+  JWT_ACCESS_SECRET,
+  JWT_REFRESH_SECRET,
+  STUB_MODE,
+  OPENAI_API_KEY,
+  AUTO_CLOSE_ENABLED,
+  CONFIDENCE_THRESHOLD,
+};

@@ -1,7 +1,9 @@
 import express from "express";
 import cors from "cors";
-import healthRouter from "./routes/health";
+import cookieParser from "cookie-parser";
+import routes from "./routes";
 import { CORS_ALLOWED_ORIGINS } from "./config/env";
+import { errorHandler } from "./common/middlewares/errorHandler";
 
 const app = express();
 
@@ -12,8 +14,12 @@ app.use(
   })
 );
 app.use(express.json());
+app.use(cookieParser());
 
-// Mount routes
-app.use("/", healthRouter);
+// Mount all routes under /api
+app.use("/api", routes);
+
+// Global error handler must come last
+app.use(errorHandler);
 
 export default app;
